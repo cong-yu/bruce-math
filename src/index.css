@@ -93,13 +93,29 @@ button {
   transition: transform 0.1s ease;
 }
 
-.level-card:not(:disabled):hover {
+.level-card__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+}
+
+.level-card:has(.level-card__main:not(:disabled):hover) {
   transform: translateY(-2px);
   border-color: var(--accent);
 }
 
 .level-card--locked {
   opacity: 0.6;
+}
+
+.level-card__main:disabled {
   cursor: not-allowed;
 }
 
@@ -277,6 +293,55 @@ button {
   align-items: center;
   gap: 12px;
   margin-top: 12px;
+}
+
+/* History screen */
+
+.history-screen {
+  gap: 8px;
+  text-align: center;
+}
+
+.history-screen__subtitle {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 18px;
+}
+
+.history-list__date {
+  color: var(--text);
+}
+
+.history-list__score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-h);
+}
+
+.history-list__score--good {
+  color: var(--correct);
 }
 
 /* Buttons */

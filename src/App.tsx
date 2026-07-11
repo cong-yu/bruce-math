@@ -4,11 +4,13 @@ import { useProgress } from "./useProgress";
 import { HomeScreen } from "./HomeScreen";
 import { PracticeScreen, type PracticeResult } from "./PracticeScreen";
 import { ResultsScreen } from "./ResultsScreen";
+import { HistoryScreen } from "./HistoryScreen";
 
 type Screen =
   | { name: "home" }
   | { name: "practice"; levelId: string }
-  | { name: "results"; levelId: string; result: PracticeResult };
+  | { name: "results"; levelId: string; result: PracticeResult }
+  | { name: "history"; levelId: string };
 
 function App() {
   const [screen, setScreen] = useState<Screen>({ name: "home" });
@@ -19,6 +21,7 @@ function App() {
       <HomeScreen
         progress={progress}
         onSelectLevel={(levelId) => setScreen({ name: "practice", levelId })}
+        onViewHistory={(levelId) => setScreen({ name: "history", levelId })}
       />
     );
   }
@@ -38,6 +41,16 @@ function App() {
           progress.recordAttempt(level.id, result.score, result.total);
           setScreen({ name: "results", levelId: level.id, result });
         }}
+      />
+    );
+  }
+
+  if (screen.name === "history") {
+    return (
+      <HistoryScreen
+        level={level}
+        progress={progress}
+        onBack={() => setScreen({ name: "home" })}
       />
     );
   }
